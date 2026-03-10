@@ -1,0 +1,447 @@
+{% doc %}
+  @prompt
+    Create an announcement bar section that displays multiple announcements with a smooth sliding animation effect. Each announcement should slide out to the left while the next announcement slides in from the right. The announcements should auto-rotate every 2 seconds. Include arrow navigation buttons so users can manually navigate between announcements. The section should be customizable with options for text content, background color, text color, and link URLs for each announcement.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-announcement-bar-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    overflow: hidden;
+    display: block;
+  }
+
+  .ai-announcement-bar__container-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: {{ block.settings.bar_height }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-announcement-bar__track-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .ai-announcement-bar__slide-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+  }
+
+  .ai-announcement-bar__slide-{{ ai_gen_id }}.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .ai-announcement-bar__slide-{{ ai_gen_id }}.exit-left {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  .ai-announcement-bar__link-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.font_size }}px;
+    text-align: center;
+    padding: 0 60px;
+    width: 100%;
+    display: block;
+  }
+
+  .ai-announcement-bar__text-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.font_size }}px;
+    text-align: center;
+    padding: 0 60px;
+    width: 100%;
+    display: block;
+  }
+
+  .ai-announcement-bar__nav-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: {{ block.settings.text_color }};
+    cursor: pointer;
+    padding: 8px;
+    z-index: 10;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+  }
+
+  .ai-announcement-bar__nav-{{ ai_gen_id }}:hover {
+    opacity: 1;
+  }
+
+  .ai-announcement-bar__nav-{{ ai_gen_id }}--prev {
+    left: 10px;
+  }
+
+  .ai-announcement-bar__nav-{{ ai_gen_id }}--next {
+    right: 10px;
+  }
+
+  .ai-announcement-bar__nav-{{ ai_gen_id }} svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-announcement-bar__link-{{ ai_gen_id }},
+    .ai-announcement-bar__text-{{ ai_gen_id }} {
+      padding: 0 40px;
+      font-size: {{ block.settings.font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<announcement-bar-{{ ai_gen_id }}
+  class="ai-announcement-bar-{{ ai_gen_id }}"
+  data-autoplay="{{ block.settings.autoplay }}"
+  data-interval="{{ block.settings.autoplay_interval }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-announcement-bar__container-{{ ai_gen_id }}">
+    <div class="ai-announcement-bar__track-{{ ai_gen_id }}">
+      {% if block.settings.announcement_1_text != blank %}
+        <div class="ai-announcement-bar__slide-{{ ai_gen_id }}" data-slide="0">
+          {% if block.settings.announcement_1_link != blank %}
+            <a href="{{ block.settings.announcement_1_link }}" class="ai-announcement-bar__link-{{ ai_gen_id }}">
+              {{ block.settings.announcement_1_text }}
+            </a>
+          {% else %}
+            <div class="ai-announcement-bar__text-{{ ai_gen_id }}">
+              {{ block.settings.announcement_1_text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.announcement_2_text != blank %}
+        <div class="ai-announcement-bar__slide-{{ ai_gen_id }}" data-slide="1">
+          {% if block.settings.announcement_2_link != blank %}
+            <a href="{{ block.settings.announcement_2_link }}" class="ai-announcement-bar__link-{{ ai_gen_id }}">
+              {{ block.settings.announcement_2_text }}
+            </a>
+          {% else %}
+            <div class="ai-announcement-bar__text-{{ ai_gen_id }}">
+              {{ block.settings.announcement_2_text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.announcement_3_text != blank %}
+        <div class="ai-announcement-bar__slide-{{ ai_gen_id }}" data-slide="2">
+          {% if block.settings.announcement_3_link != blank %}
+            <a href="{{ block.settings.announcement_3_link }}" class="ai-announcement-bar__link-{{ ai_gen_id }}">
+              {{ block.settings.announcement_3_text }}
+            </a>
+          {% else %}
+            <div class="ai-announcement-bar__text-{{ ai_gen_id }}">
+              {{ block.settings.announcement_3_text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.announcement_4_text != blank %}
+        <div class="ai-announcement-bar__slide-{{ ai_gen_id }}" data-slide="3">
+          {% if block.settings.announcement_4_link != blank %}
+            <a href="{{ block.settings.announcement_4_link }}" class="ai-announcement-bar__link-{{ ai_gen_id }}">
+              {{ block.settings.announcement_4_text }}
+            </a>
+          {% else %}
+            <div class="ai-announcement-bar__text-{{ ai_gen_id }}">
+              {{ block.settings.announcement_4_text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if block.settings.announcement_5_text != blank %}
+        <div class="ai-announcement-bar__slide-{{ ai_gen_id }}" data-slide="4">
+          {% if block.settings.announcement_5_link != blank %}
+            <a href="{{ block.settings.announcement_5_link }}" class="ai-announcement-bar__link-{{ ai_gen_id }}">
+              {{ block.settings.announcement_5_text }}
+            </a>
+          {% else %}
+            <div class="ai-announcement-bar__text-{{ ai_gen_id }}">
+              {{ block.settings.announcement_5_text }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <button
+      class="ai-announcement-bar__nav-{{ ai_gen_id }} ai-announcement-bar__nav-{{ ai_gen_id }}--prev"
+      aria-label="Previous announcement"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <button
+      class="ai-announcement-bar__nav-{{ ai_gen_id }} ai-announcement-bar__nav-{{ ai_gen_id }}--next"
+      aria-label="Next announcement"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+</announcement-bar-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class AnnouncementBar{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.currentIndex = 0;
+        this.autoplayTimer = null;
+      }
+
+      connectedCallback() {
+        this.slides = this.querySelectorAll('.ai-announcement-bar__slide-{{ ai_gen_id }}');
+        this.prevButton = this.querySelector('.ai-announcement-bar__nav-{{ ai_gen_id }}--prev');
+        this.nextButton = this.querySelector('.ai-announcement-bar__nav-{{ ai_gen_id }}--next');
+        this.autoplay = this.dataset.autoplay === 'true';
+        this.interval = parseInt(this.dataset.interval) * 1000;
+
+        if (this.slides.length === 0) return;
+
+        this.showSlide(0);
+        this.setupEventListeners();
+
+        if (this.autoplay && this.slides.length > 1) {
+          this.startAutoplay();
+        }
+
+        if (this.slides.length <= 1) {
+          this.prevButton.style.display = 'none';
+          this.nextButton.style.display = 'none';
+        }
+      }
+
+      setupEventListeners() {
+        this.prevButton.addEventListener('click', () => {
+          this.navigate(-1);
+        });
+
+        this.nextButton.addEventListener('click', () => {
+          this.navigate(1);
+        });
+      }
+
+      navigate(direction) {
+        if (this.slides.length <= 1) return;
+
+        this.stopAutoplay();
+
+        const nextIndex = (this.currentIndex + direction + this.slides.length) % this.slides.length;
+        this.showSlide(nextIndex);
+
+        if (this.autoplay) {
+          this.startAutoplay();
+        }
+      }
+
+      showSlide(index) {
+        this.slides.forEach((slide, i) => {
+          slide.classList.remove('active', 'exit-left');
+          if (i === index) {
+            slide.classList.add('active');
+          } else if (i === this.currentIndex) {
+            slide.classList.add('exit-left');
+          }
+        });
+
+        this.currentIndex = index;
+      }
+
+      startAutoplay() {
+        this.autoplayTimer = setInterval(() => {
+          const nextIndex = (this.currentIndex + 1) % this.slides.length;
+          this.showSlide(nextIndex);
+        }, this.interval);
+      }
+
+      stopAutoplay() {
+        if (this.autoplayTimer) {
+          clearInterval(this.autoplayTimer);
+          this.autoplayTimer = null;
+        }
+      }
+
+      disconnectedCallback() {
+        this.stopAutoplay();
+      }
+    }
+
+    customElements.define('announcement-bar-{{ ai_gen_id }}', AnnouncementBar{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "General settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bar height",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 45
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Autoplay"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "label": "Autoplay interval",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Announcement 1"
+    },
+    {
+      "type": "text",
+      "id": "announcement_1_text",
+      "label": "Text",
+      "default": "Free shipping on orders over $50"
+    },
+    {
+      "type": "url",
+      "id": "announcement_1_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Announcement 2"
+    },
+    {
+      "type": "text",
+      "id": "announcement_2_text",
+      "label": "Text",
+      "default": "New arrivals just landed - Shop now"
+    },
+    {
+      "type": "url",
+      "id": "announcement_2_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Announcement 3"
+    },
+    {
+      "type": "text",
+      "id": "announcement_3_text",
+      "label": "Text",
+      "default": "Limited time offer - 20% off sitewide"
+    },
+    {
+      "type": "url",
+      "id": "announcement_3_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Announcement 4"
+    },
+    {
+      "type": "text",
+      "id": "announcement_4_text",
+      "label": "Text"
+    },
+    {
+      "type": "url",
+      "id": "announcement_4_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Announcement 5"
+    },
+    {
+      "type": "text",
+      "id": "announcement_5_text",
+      "label": "Text"
+    },
+    {
+      "type": "url",
+      "id": "announcement_5_link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar"
+    }
+  ]
+}
+{% endschema %}
